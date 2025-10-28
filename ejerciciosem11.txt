@@ -1,0 +1,53 @@
+using System;
+
+class Program
+{
+static void Main()
+{
+Console.Write("Ingrese el valor de N: ");
+int N = int.Parse(Console.ReadLine());
+
+int[] numeros = new int[N];
+Random random = new Random();
+
+// Llenar el arreglo con números aleatorios
+for (int i = 0; i < N; i++)
+{
+numeros[i] = random.Next(1, 101);
+}
+
+// --- FOR ---
+Console.WriteLine("\nRecorrido con FOR:");
+int sumaFor = 0;
+for (int i = 0; i < N; i++)
+{
+Console.Write(numeros[i] + " ");
+sumaFor += numeros[i];
+}
+Console.WriteLine($"\nSuma total: {sumaFor}");
+
+// --- WHILE ---
+Console.WriteLine("\nRecorrido con WHILE:");
+int sumaWhile = 0;
+int iWhile = 0;
+while (iWhile < N)
+{
+Console.Write(numeros[iWhile] + " ");
+sumaWhile += numeros[iWhile];
+iWhile++;
+}
+Console.WriteLine($"\nSuma total: {sumaWhile}");
+
+// --- DO-WHILE ---
+Console.WriteLine("\nRecorrido con DO-WHILE:");
+int sumaDo = 0;
+int iDo = 0;
+do
+{
+Console.Write(numeros[iDo] + " ");
+sumaDo += numeros[iDo];
+iDo++;
+} while (iDo < N);
+Console.WriteLine($"\nSuma total: {sumaDo}");
+}
+}
